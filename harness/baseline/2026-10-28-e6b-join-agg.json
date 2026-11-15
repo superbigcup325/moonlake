@@ -23,11 +23,11 @@
  ],
  "binaries": {
   "candidate": {
-   "path": "_build/native/release/build/cmd/main/main.exe",
+   "path": "main.exe",
    "sha256": "52ede096e274aea9a421f8fd86c1a6b7295991a0ed7f08e571c243cc7921be9c"
   },
   "control": {
-   "path": ".internal/wt-051/_build/native/release/build/cmd/main/main.exe",
+   "path": "main.exe",
    "sha256": "4d73a05f1376bc09e0cf1bfe4a2ab0bc89de390805b48a76dac240ace0a740a1"
   }
  },

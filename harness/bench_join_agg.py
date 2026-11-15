@@ -287,7 +287,7 @@ def provenance(bins: dict, args, quiet_load: float) -> dict:
         },
         "python": sys.version.split()[0],
         "toolchain": tool("moon", "version", "--all").splitlines(),
-        "binaries": {name: {"path": str(path), "sha256": sha256_of(pathlib.Path(path))}
+        "binaries": {name: {"path": pathlib.Path(path).name, "sha256": sha256_of(pathlib.Path(path))}
                      for name, path in bins.items()},
         "fixture": {"probe": "id,k,v with k = i % groups and v = (13 * i) % 1000",
                     "build": "k,w with fanout rows per key"},

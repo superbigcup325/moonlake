@@ -23,11 +23,11 @@
  ],
  "binaries": {
   "candidate": {
-   "path": ".internal/main-swap.exe",
+   "path": "main-swap.exe",
    "sha256": "8c825b30b12453add8202a5c3a45ecf69f80c6324d41f2cf50dac444ce571a48"
   },
   "control": {
-   "path": ".internal/main-dense.exe",
+   "path": "main-dense.exe",
    "sha256": "14746f3528d5a0a268b513fb30c6f3eaa9cd07f0dab01ef2e9b10d2a5e2e6235"
   }
  },

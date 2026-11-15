@@ -23,11 +23,11 @@
  ],
  "binaries": {
   "candidate": {
-   "path": ".internal/main-dense.exe",
+   "path": "main-dense.exe",
    "sha256": "14746f3528d5a0a268b513fb30c6f3eaa9cd07f0dab01ef2e9b10d2a5e2e6235"
   },
   "control": {
-   "path": ".internal/main-cols2.exe",
+   "path": "main-cols2.exe",
    "sha256": "7f00189b48ed4d82c23ce11feafdc80f1c37a09707b7d091067d52f19b4e17bd"
   }
  },

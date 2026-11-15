@@ -189,7 +189,7 @@ def provenance(bins: dict, args, quiet_load: float) -> dict:
         },
         "python": sys.version.split()[0],
         "toolchain": tool("moon", "version", "--all").splitlines(),
-        "binaries": {name: {"path": str(path), "sha256": sha256_of(pathlib.Path(path))}
+        "binaries": {name: {"path": pathlib.Path(path).name, "sha256": sha256_of(pathlib.Path(path))}
                      for name, path in bins.items()},
         "fixtures": f"TPC-H CSVs in {args.data}",
         "params": {"rounds": args.rounds, "budgets": args.budgets.split(","),

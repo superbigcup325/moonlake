@@ -17,11 +17,11 @@
  "toolchain": [],
  "binaries": {
   "candidate": {
-   "path": "_build/native/release/build/cmd/main/main.exe",
+   "path": "main.exe",
    "sha256": "ca7745f6051a80da62dd86aa686df0ebf6ee8de6aabfcd0e3a8ebe7d406d8210"
   },
   "control": {
-   "path": ".internal/wt-chain/_build/native/release/build/cmd/main/main.exe",
+   "path": "main.exe",
    "sha256": "ed6d2b9af59a300a0826eacf419b5c6901801d6863e8c674904abaede98e9100"
   }
  },
