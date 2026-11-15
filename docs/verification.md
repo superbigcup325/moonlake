@@ -2906,7 +2906,7 @@ the 600k-row self-join 53.1 -> 41.3 MB, the wide projection 310.9 -> 237.2 MB.
 
 **How to reproduce.** Build with `moon build cmd/main --target native --release`
 and run the commands in the table with
-`UV_CACHE_DIR=.internal/uv-cache uv run --python 3.12 --with-requirements
+`uv run --python 3.12 --with-requirements
 harness/requirements.txt python ...` for the Python gates. `check_large_write.py`
 needs about 5 GB of scratch and a few minutes; the playground needs
 `PLAYWRIGHT_MODULE` pointing at a Playwright install and the page served over
