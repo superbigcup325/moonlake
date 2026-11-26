@@ -265,8 +265,8 @@ fn encode_dictionary_payload(
       let out = Buffer()
       write_i32(out, dict.dictionary_size)
       write_i32(out, dict.dictionary.length())
-      out.write_bytes(dict.dictionary)
-      out.write_bytes(dict.indices)
+      out.write_bytesview(dict.dictionary)
+      out.write_bytesview(dict.indices)
       Some(out.to_bytes())
     }
   }
@@ -485,8 +485,8 @@ fn fill_vector(
 pub fn DataBatch::to_spill_bytes(
   batches : Array[DataBatch],
 ) -> Bytes raise SqlError {
-  let out : @buffer.Buffer = @buffer.Buffer::Buffer(size_hint=1 << 20)
-  out.write_bytes(b"MLSPILL3")
+  let out : @buffer.Buffer = @buffer.Buffer::Buffer(capacity=1 << 20)
+  out.write_bytesview(b"MLSPILL3")
   write_i32(out, batches.length())
   for batch in batches {
     let n = batch.row_count()
@@ -523,7 +523,7 @@ pub fn DataBatch::to_spill_bytes(
       } else {
         out.write_byte(0)
       }
-      out.write_bytes(payload)
+      out.write_bytesview(payload)
     }
   }
   out.to_bytes()

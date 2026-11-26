@@ -17,7 +17,7 @@ test "a file without its PAR1 tail is refused, not misread" {
   // drop the 8-byte trailer: the last four bytes were the magic, so the file now
   // ends inside the footer body
   let cut = Buffer()
-  cut.write_bytes(content[:content.length() - 8])
+  cut.write_bytesview(content[:content.length() - 8])
   @fs.write_bytes_to_file(path, cut.to_bytes()) catch {
     _ => abort("cannot truncate \{path}")
   }
@@ -41,7 +41,7 @@ test "a footer length that cannot fit is refused" {
   }
   let content = read_file_bytes(path)
   let patched = Buffer()
-  patched.write_bytes(content[:])
+  patched.write_bytesview(content[:])
   // 0xFFFFFFFF reads back as a negative Int32; it must be rejected on its own
   // terms rather than turned into a huge offset
   for _ in 0..<4 {

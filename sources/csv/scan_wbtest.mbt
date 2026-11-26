@@ -30,8 +30,8 @@ fn recording_input(h : Holder) -> CsvInput {
       }
       h.reads.push((offset, count))
       let start = offset.to_int()
-      let out : @buffer.Buffer = @buffer.Buffer::Buffer(size_hint=count)
-      out.write_bytes(h.content[start:start + count])
+      let out : @buffer.Buffer = @buffer.Buffer::Buffer(capacity=count)
+      out.write_bytesview(h.content[start:start + count])
       out.to_bytes()
     },
     reset: fn() { () },

@@ -14,6 +14,7 @@
 // spanning both sides is a per-pair residual.
 
 ///|
+#derive(Debug)
 pub(all) enum PhysExpr {
   ColRef(Int32, @types.DataType)
   Const(@types.Scalar)
@@ -36,7 +37,7 @@ pub(all) enum PhysExpr {
   // appended after the pre-projection row (exec_windows resolves it to
   // a plain ColRef once that column exists)
   WinRef(Int32, @types.DataType)
-} derive(Debug)
+}
 
 ///|
 pub extend PhysExpr with @debug.Debug::{to_repr}
@@ -46,14 +47,16 @@ pub extend PhysExpr with @debug.Debug::{to_repr}
 /// (out_col = Some(i)) carry the projected expression too so the
 /// executor can sort the pre-projection rows uniformly; `expr` is then
 /// redundant with out_exprs[i] and only pruning touches it.
+#derive(Debug)
 priv struct OrderSpec {
   expr : PhysExpr
   desc : Bool
   nulls_first : Bool?
   out_col : Int32?
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 priv enum AggKind {
   Sum
   Avg
@@ -70,37 +73,40 @@ priv enum AggKind {
   Max
   ApproxCountDistinct
   ApproxQuantile
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 priv struct AggSpec {
   kind : AggKind
   input : PhysExpr? // None only for CountStar
   out_type : @types.DataType
   sep : String? // string_agg's literal separator
   q : Double? // approx_quantile's constant quantile
-} derive(Debug)
+}
 
 ///|
 /// Which window computation fills the output column. The three ranking
 /// kinds ignore `spec`.
+#derive(Debug)
 priv enum WinKind {
   WRowNumber
   WRank
   WDenseRank
   WAgg
-} derive(Debug)
+}
 
 ///|
 /// One bound window definition: the computation kind with its aggregate
 /// spec, plus partition and order keys over the pre-projection row
 /// (Flat for plain queries, AggOut for grouped ones).
+#derive(Debug)
 priv struct BoundWin {
   kind : WinKind
   spec : AggSpec
   partition : Array[PhysExpr]
   order : Array[(PhysExpr, Bool, Bool?)]
-} derive(Debug)
+}
 
 ///|
 fn BoundWin::out_type(self : BoundWin) -> @types.DataType {
@@ -114,6 +120,7 @@ fn BoundWin::out_type(self : BoundWin) -> @types.DataType {
 /// One hash-join step: table `table` joins the accumulated row. keys_l
 /// are Flat refs, keys_r Slot refs into the joining table; both are
 /// promoted to a common type so canonical keys match.
+#derive(Debug)
 priv struct JoinStep {
   table : Int32
   kind : @sql.JoinKind
@@ -125,10 +132,11 @@ priv struct JoinStep {
   right_offset : Int32 // flat offset of the joining table's first column
   right_width : Int32 // column count of the joining table
   out_dtypes : Array[@types.DataType] // combined row layout after the step
-} derive(Debug)
+}
 
 ///|
 /// The bound query, ready for the executor.
+#derive(Debug)
 pub struct BoundQuery {
   priv steps : Array[JoinStep]
   priv deferred : PhysExpr?
@@ -145,7 +153,7 @@ pub struct BoundQuery {
   priv limit : Int32?
   priv offset : Int32?
   priv distinct : Bool // SELECT DISTINCT: dedupe projected rows
-} derive(Debug)
+}
 
 ///|
 pub extend BoundQuery with @debug.Debug::{to_repr}

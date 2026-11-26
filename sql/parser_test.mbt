@@ -31,10 +31,10 @@ test "arithmetic precedence: multiplication binds tighter" {
           Arith(
             @types.Mul,
             Lit(@types.Scalar::Int32(2)),
-            Lit(@types.Scalar::Int32(3))
-          )
-        )
-      )
+            Lit(@types.Scalar::Int32(3)),
+          ),
+        ),
+      ),
     ) => ()
     _ => fail("precedence shape mismatch")
   }

@@ -131,13 +131,13 @@ test "a column chunk offset past 2 GiB survives the footer round trip" {
   let footer = w_file_meta_data(schema, 3L, [group])
   // PAR1, eight bytes of would-be data, the footer, its length, the tail magic
   let file = Buffer()
-  file.write_bytes(b"PAR1")
-  file.write_bytes(b"12345678")
-  file.write_bytes(footer)
+  file.write_bytesview(b"PAR1")
+  file.write_bytesview(b"12345678")
+  file.write_bytesview(footer)
   let length = Buffer()
   length.write_int_le(footer.length())
-  file.write_bytes(length.to_bytes())
-  file.write_bytes(b"PAR1")
+  file.write_bytesview(length.to_bytes())
+  file.write_bytesview(b"PAR1")
   let parsed = read_footer(memory_input(file.to_bytes())) catch {
     e => abort("\{e}")
   }

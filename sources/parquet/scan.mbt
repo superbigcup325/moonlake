@@ -57,8 +57,8 @@ fn memory_input(content : Bytes) -> ParquetInput {
         )
       }
       let start = offset.to_int()
-      let out = Buffer(size_hint=count)
-      out.write_bytes(content[start:start + count])
+      let out = Buffer(capacity=count)
+      out.write_bytesview(content[start:start + count])
       out.to_bytes()
     },
   }

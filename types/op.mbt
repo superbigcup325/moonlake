@@ -1,15 +1,17 @@
 // Operator enums shared by the parser AST, binder and evaluator.
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum ArithOp {
   Add
   Sub
   Mul
   Div
   Mod
-} derive(Eq, Debug)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum CmpOp {
   Eq
   Neq
@@ -17,7 +19,7 @@ pub(all) enum CmpOp {
   Le
   Gt
   Ge
-} derive(Eq, Debug)
+}
 
 ///|
 /// The operator that compares swapped operands: `a < b` is `b.flip > a`.

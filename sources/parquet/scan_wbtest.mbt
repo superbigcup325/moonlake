@@ -222,9 +222,9 @@ fn wb_understated(first : Int32, short : Int32) -> Bytes raise @types.SqlError {
   let header = w_page_header(body.length(), body.length(), rows)
   let chunk_length = header.length() + body.length()
   let out = Buffer()
-  out.write_bytes(b"PAR1")
-  out.write_bytes(header)
-  out.write_bytes(body)
+  out.write_bytesview(b"PAR1")
+  out.write_bytesview(header)
+  out.write_bytesview(body)
   let meta = w_column_meta_data(
     "u",
     w_type_id(@types.Int32),
@@ -243,11 +243,11 @@ fn wb_understated(first : Int32, short : Int32) -> Bytes raise @types.SqlError {
     w_row_group([w_column_chunk(4L, meta)], chunk_length, rows),
   ]
   let footer = w_file_meta_data(schema, rows.to_int64(), groups)
-  out.write_bytes(footer)
+  out.write_bytesview(footer)
   let footer_length = Buffer()
   footer_length.write_int_le(footer.length())
-  out.write_bytes(footer_length.to_bytes())
-  out.write_bytes(b"PAR1")
+  out.write_bytesview(footer_length.to_bytes())
+  out.write_bytesview(b"PAR1")
   out.to_bytes()
 }
 

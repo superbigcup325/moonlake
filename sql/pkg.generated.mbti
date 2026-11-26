@@ -14,6 +14,7 @@ pub fn parse_select(String) -> Select raise @types.SqlError
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) enum AggFn {
   Sum
   Avg
@@ -30,40 +31,44 @@ pub(all) enum AggFn {
   Max
   ApproxCountDistinct
   ApproxQuantile
-} derive(Eq, @debug.Debug)
+}
 pub fn AggFn::equal(Self, Self) -> Bool
 pub fn AggFn::not_equal(Self, Self) -> Bool
 pub fn AggFn::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ExtractField {
   Year
   Month
   Day
-} derive(Eq, @debug.Debug)
+}
 pub fn ExtractField::equal(Self, Self) -> Bool
 pub fn ExtractField::not_equal(Self, Self) -> Bool
 pub fn ExtractField::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct FromItem {
   table : TableRef
   tbl_alias : String?
   col_aliases : Array[String]?
   join : JoinKind
   on : LExpr?
-} derive(Eq, @debug.Debug)
+}
 pub fn FromItem::equal(Self, Self) -> Bool
 pub fn FromItem::not_equal(Self, Self) -> Bool
 pub fn FromItem::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum IntervalUnit {
   Days
   Months
   Years
-} derive(Eq, @debug.Debug)
+}
 pub fn IntervalUnit::equal(Self, Self) -> Bool
 pub fn IntervalUnit::not_equal(Self, Self) -> Bool
 pub fn IntervalUnit::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum JoinKind {
   Inner
   Left
@@ -73,11 +78,12 @@ pub(all) enum JoinKind {
   Anti
   AntiLoose
   Cross
-} derive(Eq, @debug.Debug)
+}
 pub fn JoinKind::equal(Self, Self) -> Bool
 pub fn JoinKind::not_equal(Self, Self) -> Bool
 pub fn JoinKind::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum LExpr {
   Col(String)
   ColQ(String, String)
@@ -103,20 +109,22 @@ pub(all) enum LExpr {
   Func(String, Array[LExpr])
   Cast(LExpr, @types.DataType)
   IntervalLit(Int64, IntervalUnit)
-} derive(Eq, @debug.Debug)
+}
 pub fn LExpr::equal(Self, Self) -> Bool
 pub fn LExpr::not_equal(Self, Self) -> Bool
 pub fn LExpr::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct OrderItem {
   key : LExpr
   desc : Bool
   nulls_first : Bool?
-} derive(Eq, @debug.Debug)
+}
 pub fn OrderItem::equal(Self, Self) -> Bool
 pub fn OrderItem::not_equal(Self, Self) -> Bool
 pub fn OrderItem::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Select {
   from : Array[FromItem]
   filter : LExpr?
@@ -129,51 +137,56 @@ pub(all) struct Select {
   offset : Int32?
   distinct : Bool
   setop : (SetOpKind, Bool, Select)?
-} derive(Eq, @debug.Debug)
+}
 pub fn Select::equal(Self, Self) -> Bool
 pub fn Select::not_equal(Self, Self) -> Bool
 pub fn Select::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct SelectItem {
   expr : LExpr
   label : String?
-} derive(Eq, @debug.Debug)
+}
 pub fn SelectItem::equal(Self, Self) -> Bool
 pub fn SelectItem::not_equal(Self, Self) -> Bool
 pub fn SelectItem::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum SetOpKind {
   Union
   Intersect
   Except
-} derive(Eq, @debug.Debug)
+}
 pub fn SetOpKind::equal(Self, Self) -> Bool
 pub fn SetOpKind::not_equal(Self, Self) -> Bool
 pub fn SetOpKind::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TableRef {
   Named(String)
   Sub(Select)
-} derive(Eq, @debug.Debug)
+}
 pub fn TableRef::equal(Self, Self) -> Bool
 pub fn TableRef::not_equal(Self, Self) -> Bool
 pub fn TableRef::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum WinFn {
   RowNumber
   Rank
   DenseRank
   Agg(AggFn, LExpr?)
-} derive(Eq, @debug.Debug)
+}
 pub fn WinFn::equal(Self, Self) -> Bool
 pub fn WinFn::not_equal(Self, Self) -> Bool
 pub fn WinFn::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct WindowSpec {
   fn_ : WinFn
   partition : Array[LExpr]
   order : Array[(LExpr, Bool, Bool?)]
-} derive(Eq, @debug.Debug)
+}
 pub fn WindowSpec::equal(Self, Self) -> Bool
 pub fn WindowSpec::not_equal(Self, Self) -> Bool
 pub fn WindowSpec::to_repr(Self) -> @debug.Repr

@@ -4,6 +4,7 @@
 // DATE 'yyyy-mm-dd' literals and line comments.
 
 ///|
+#derive(Eq)
 priv enum Tok {
   Ident(String)
   IntLit(Int32)
@@ -69,7 +70,7 @@ priv enum Tok {
   KwPartition
   Semi
   Eof
-} derive(Eq)
+}
 
 ///|
 priv struct Lexer {

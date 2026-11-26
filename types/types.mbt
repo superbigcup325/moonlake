@@ -3,6 +3,7 @@
 
 ///|
 /// Column data types supported by the engine (v1).
+#derive(Eq, Debug)
 pub(all) enum DataType {
   Int32
   Int64
@@ -10,7 +11,7 @@ pub(all) enum DataType {
   Str
   Bool
   Date
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn DataType::to_string(self : DataType) -> String {
@@ -27,6 +28,7 @@ pub fn DataType::to_string(self : DataType) -> String {
 ///|
 /// A single value. Null participates in three-valued logic (see compare
 /// and logic helpers below).
+#derive(Eq, Debug)
 pub(all) enum Scalar {
   Null
   Boolean(Bool)
@@ -35,7 +37,7 @@ pub(all) enum Scalar {
   Float64(Double)
   Str(String)
   Date(Int32) // days since 1970-01-01
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn Scalar::to_string(self : Scalar) -> String {
@@ -52,12 +54,13 @@ pub fn Scalar::to_string(self : Scalar) -> String {
 
 ///|
 /// Structured error: one variant per pipeline stage carrying the reason.
+#derive(Eq, Debug)
 pub(all) suberror SqlError {
   Parse(String)
   Bind(String)
   Scan(String)
   Execute(String)
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn SqlError::stage(self : SqlError) -> String {

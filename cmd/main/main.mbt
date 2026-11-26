@@ -195,13 +195,13 @@ fn main raise {
     eprintln(
       "it looks like you passed options without a subcommand; e.g.\n  moonlake exec --csv t.csv --file q.sql\n  moonlake exec --csv t.csv \"SELECT ...\"",
     )
-    @sys.exit(1)
+    @env.exit(1)
   }
   // a misspelled command must not print the usage text and exit 0: a script
   // that pipes the "result" of a typo would read the usage as data
   if args.length() > 1 {
     eprintln("unknown command \"\{args[1]}\"; try \"moonlake --help\"")
-    @sys.exit(1)
+    @env.exit(1)
   }
   println(usage())
 }
@@ -444,7 +444,7 @@ fn exec_command(args : Array[String]) -> Unit raise {
 /// to unwind to main.
 fn cli_fail(msg : String) -> @types.SqlError {
   eprintln(msg)
-  @sys.exit(1)
+  @env.exit(1)
   abort("") // unreachable: exit terminates the process
 }
 

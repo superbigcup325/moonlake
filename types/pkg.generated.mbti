@@ -45,12 +45,13 @@ pub fn parse_i64_bytes(Bytes, Int32, Int32) -> Int64?
 pub fn round_half_away(Double) -> Double
 
 // Errors
+#derive(Eq, @debug.Debug)
 pub(all) suberror SqlError {
   Parse(String)
   Bind(String)
   Scan(String)
   Execute(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn SqlError::equal(Self, Self) -> Bool
 pub fn SqlError::message(Self) -> String
 pub fn SqlError::not_equal(Self, Self) -> Bool
@@ -61,17 +62,19 @@ pub fn SqlError::to_string(Self) -> String
 pub impl Show for SqlError
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) enum ArithOp {
   Add
   Sub
   Mul
   Div
   Mod
-} derive(Eq, @debug.Debug)
+}
 pub fn ArithOp::equal(Self, Self) -> Bool
 pub fn ArithOp::not_equal(Self, Self) -> Bool
 pub fn ArithOp::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum CmpOp {
   Eq
   Neq
@@ -79,7 +82,7 @@ pub(all) enum CmpOp {
   Le
   Gt
   Ge
-} derive(Eq, @debug.Debug)
+}
 pub fn CmpOp::apply(Self, Int32?) -> Scalar
 pub fn CmpOp::equal(Self, Self) -> Bool
 pub fn CmpOp::flip(Self) -> Self
@@ -111,6 +114,7 @@ pub fn DataBatch::new(Array[ColumnVector], Int32) -> Self
 pub fn DataBatch::row_count(Self) -> Int32
 pub fn DataBatch::to_spill_bytes(Array[Self]) -> Bytes raise SqlError
 
+#derive(Eq, @debug.Debug)
 pub(all) enum DataType {
   Int32
   Int64
@@ -118,12 +122,13 @@ pub(all) enum DataType {
   Str
   Bool
   Date
-} derive(Eq, @debug.Debug)
+}
 pub fn DataType::equal(Self, Self) -> Bool
 pub fn DataType::not_equal(Self, Self) -> Bool
 pub fn DataType::to_repr(Self) -> @debug.Repr
 pub fn DataType::to_string(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Scalar {
   Null
   Boolean(Bool)
@@ -132,7 +137,7 @@ pub(all) enum Scalar {
   Float64(Double)
   Str(String)
   Date(Int32)
-} derive(Eq, @debug.Debug)
+}
 pub fn Scalar::arith(ArithOp, Self, Self) -> Self
 pub fn Scalar::arith_checked(ArithOp, Self, Self) -> Self raise SqlError
 pub fn Scalar::compare(Self, Self) -> Int32?

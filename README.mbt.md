@@ -50,9 +50,9 @@ moon run cmd/main -- exec --csv harness/data/sf001/lineitem.csv \
 # ...
 ```
 
-The checkout carries the SF0.01 TPC-H data, so that query runs as written. CI pins
-`moonc` 0.10.18 (`0.10.18+6c83a7f62`); the supported floor is 0.10.16, and a nightly
-job checks `latest` separately.
+The checkout carries the SF0.01 TPC-H data, so that query runs as written. Use
+`moonc v1.0.0-rc1+3c0520448` (moon 0.1.20261126) to match CI. A nightly job checks
+`latest` separately.
 
 ### Install the binary
 
@@ -245,7 +245,7 @@ on native / wasm-gc / js with freshly resolved dependencies; it checks CSV queri
 Parquet raw/Snappy round-trips, DATE/NULL values and table removal. Reference tools
 are pinned in [harness/requirements.txt](harness/requirements.txt).
 
-**Building from source.** `main` depends on `superbigcup325/colenc@0.1.3`, published on
+**Building from source.** `main` depends on `superbigcup325/colenc@0.2.0`, published on
 mooncakes, so a plain checkout builds — no workspace file needed:
 
 ```bash

@@ -11,19 +11,5 @@ import {
 pkgtype(kind: "foreign_library")
 
 options(
-  link: {
-    "wasm-gc": {
-      "exports": [
-        "add_csv",
-        "add_parquet",
-        "drop_table",
-        "plan",
-        "query",
-        "reset",
-        "tables",
-        "version",
-      ],
-      "use-js-builtin-string": true,
-    },
-  },
+  link: { "wasm-gc": { "use-js-builtin-string": true } },
 )

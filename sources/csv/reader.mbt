@@ -330,7 +330,7 @@ fn RawCsv::decode(self : RawCsv, i : Int32) -> String {
   }
   // quoted: strip the opening quote, fold "" into ", drop the closing
   // quote; anything after it stays verbatim (lenient)
-  let out : @buffer.Buffer = @buffer.Buffer::Buffer(size_hint=e - s)
+  let out : @buffer.Buffer = @buffer.Buffer::Buffer(capacity=e - s)
   let mut p = s + 1
   while p < e {
     let b = self.buf[p]

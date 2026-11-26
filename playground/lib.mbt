@@ -14,12 +14,14 @@ let session : @ref.Ref[@catalog.Catalog] = @ref.Ref(@catalog.Catalog::new())
 
 ///|
 /// The engine version, shown in the page's status line.
+#export_name("version")
 pub fn version() -> String {
   @moonlake.version()
 }
 
 ///|
 /// Start a fresh session: drop every registered table.
+#export_name("reset")
 pub fn reset() -> Unit {
   session.val = @catalog.Catalog::new()
 }
@@ -57,6 +59,7 @@ fn check_free(name : String) -> String {
 
 ///|
 /// Register CSV text as table `name`. Returns `""` or `{"error": …}`.
+#export_name("add_csv")
 pub fn add_csv(name : String, content : String) -> String {
   let busy = check_free(name)
   if busy != "" {
@@ -73,6 +76,7 @@ pub fn add_csv(name : String, content : String) -> String {
 /// Register Parquet bytes as table `name`. `date_cols` is a comma-separated
 /// list of columns carrying epoch-day INT32 DATE semantics for files without
 /// the standard annotation; an annotated file needs nothing here.
+#export_name("add_parquet")
 pub fn add_parquet(
   name : String,
   binary : String,
@@ -98,6 +102,7 @@ pub fn add_parquet(
 
 ///|
 /// Drop one table. Returns `""` or `{"error": …}`.
+#export_name("drop_table")
 pub fn drop_table(name : String) -> String {
   if session.val.lookup(name) is None {
     return error_json("no table named \"\{name}\"")
@@ -121,6 +126,7 @@ fn dtype_name(dt : @types.DataType) -> String {
 ///|
 /// The registered tables and their columns, in registration order:
 /// `[{"name":"lineitem","columns":[{"name":"l_orderkey","type":"int32"}]}]`.
+#export_name("tables")
 pub fn tables() -> String {
   let sb = StringBuilder()
   sb.write_char('[')
@@ -152,6 +158,7 @@ pub fn tables() -> String {
 ///|
 /// Run a query against the session. Returns the rows as a JSON array, or
 /// `{"error": …}`.
+#export_name("query")
 pub fn query(sql : String) -> String {
   let result = @moonlake.execute(sql, session.val) catch {
     e => return error_json(e.to_string())
@@ -163,6 +170,7 @@ pub fn query(sql : String) -> String {
 /// The physical plan for `sql`, as text, including the scan row counts and
 /// row-group counts the planner knows. Returns `{"error": …}` when it does not
 /// bind.
+#export_name("plan")
 pub fn plan(sql : String) -> String {
   @engine.explain(sql, session.val) catch {
     e => return error_json(e.to_string())

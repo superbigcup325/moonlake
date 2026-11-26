@@ -2,6 +2,7 @@
 // to column-index based physical expressions (see binder.mbt).
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum AggFn {
   Sum
   Avg
@@ -18,7 +19,7 @@ pub(all) enum AggFn {
   Max
   ApproxCountDistinct // approx_count_distinct(expr): HyperLogLog, p = 14
   ApproxQuantile // approx_quantile(value, q): t-digest, q folded at bind
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend AggFn with Eq::{equal, not_equal}
@@ -27,11 +28,12 @@ pub extend AggFn with Eq::{equal, not_equal}
 pub extend AggFn with @debug.Debug::{to_repr}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum ExtractField {
   Year
   Month
   Day
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ExtractField with Eq::{equal, not_equal}
@@ -42,11 +44,12 @@ pub extend ExtractField with @debug.Debug::{to_repr}
 ///|
 /// INTERVAL literal unit (`interval '90' day`); only date arithmetic
 /// consumes it.
+#derive(Eq, Debug)
 pub(all) enum IntervalUnit {
   Days
   Months
   Years
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend IntervalUnit with Eq::{equal, not_equal}
@@ -55,6 +58,7 @@ pub extend IntervalUnit with Eq::{equal, not_equal}
 pub extend IntervalUnit with @debug.Debug::{to_repr}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum LExpr {
   Col(String)
   ColQ(String, String) // qualifier.name (table name or alias)
@@ -80,7 +84,7 @@ pub(all) enum LExpr {
   Func(String, Array[LExpr]) // scalar function call (name lowercased)
   Cast(LExpr, @types.DataType) // CAST(expr AS type)
   IntervalLit(Int64, IntervalUnit) // INTERVAL <n> day|month|year
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend LExpr with Eq::{equal, not_equal}
@@ -89,10 +93,11 @@ pub extend LExpr with Eq::{equal, not_equal}
 pub extend LExpr with @debug.Debug::{to_repr}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct SelectItem {
   expr : LExpr
   label : String?
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend SelectItem with Eq::{equal, not_equal}
@@ -101,11 +106,12 @@ pub extend SelectItem with Eq::{equal, not_equal}
 pub extend SelectItem with @debug.Debug::{to_repr}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct OrderItem {
   key : LExpr
   desc : Bool
   nulls_first : Bool? // None = engine default (NULLS LAST)
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend OrderItem with Eq::{equal, not_equal}
@@ -116,6 +122,7 @@ pub extend OrderItem with @debug.Debug::{to_repr}
 ///|
 /// How a FROM item attaches to the accumulated rows before it. The
 /// first item's kind is meaningless (Inner, ignored).
+#derive(Eq, Debug)
 pub(all) enum JoinKind {
   Inner // comma lists and JOIN ... ON
   Left // LEFT [OUTER] JOIN ... ON
@@ -125,7 +132,7 @@ pub(all) enum JoinKind {
   Anti // synthetic: correlated NOT IN decorrelated: a NULL probe key is UNKNOWN and drops the row
   AntiLoose // synthetic: correlated NOT EXISTS: only a match drops the row
   Cross // CROSS JOIN
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend JoinKind with Eq::{equal, not_equal}
@@ -134,10 +141,11 @@ pub extend JoinKind with Eq::{equal, not_equal}
 pub extend JoinKind with @debug.Debug::{to_repr}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum TableRef {
   Named(String) // catalog table
   Sub(Select) // derived table: FROM ( SELECT ... ) AS alias
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend TableRef with Eq::{equal, not_equal}
@@ -146,13 +154,14 @@ pub extend TableRef with Eq::{equal, not_equal}
 pub extend TableRef with @debug.Debug::{to_repr}
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct FromItem {
   table : TableRef
   tbl_alias : String? // `tbl name` / `tbl AS name`; column qualifier
   col_aliases : Array[String]? // derived-table column list: AS t (a, b)
   join : JoinKind
   on : LExpr? // ON condition for explicit joins
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend FromItem with Eq::{equal, not_equal}
@@ -164,12 +173,13 @@ pub extend FromItem with @debug.Debug::{to_repr}
 /// The function of one window definition. Agg carries the aggregate
 /// name with its input (None only for count(*)); the parser only lets
 /// aggregates and the three ranking functions take OVER.
+#derive(Eq, Debug)
 pub(all) enum WinFn {
   RowNumber
   Rank
   DenseRank
   Agg(AggFn, LExpr?)
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend WinFn with Eq::{equal, not_equal}
@@ -181,11 +191,12 @@ pub extend WinFn with @debug.Debug::{to_repr}
 /// One `fn(...) OVER (PARTITION BY ... ORDER BY ...)` definition in the
 /// select list. The select item itself carries an index marker; the
 /// binder lowers the spec against the item's binding space.
+#derive(Eq, Debug)
 pub(all) struct WindowSpec {
   fn_ : WinFn
   partition : Array[LExpr]
   order : Array[(LExpr, Bool, Bool?)] // expr, desc, nulls_first
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend WindowSpec with Eq::{equal, not_equal}
@@ -197,6 +208,7 @@ pub extend WindowSpec with @debug.Debug::{to_repr}
 /// W2 subset: the full select pipeline over a FROM chain joined in
 /// written order (left-deep; comma lists behave as INNER joins with the
 /// join conditions supplied by WHERE).
+#derive(Eq, Debug)
 pub(all) struct Select {
   from : Array[FromItem]
   filter : LExpr?
@@ -209,15 +221,16 @@ pub(all) struct Select {
   offset : Int32? // rows skipped before LIMIT applies
   distinct : Bool // SELECT DISTINCT: dedupe the projected rows
   setop : (SetOpKind, Bool, Select)? // setop right; bool = ALL
-} derive(Eq, Debug)
+}
 
 ///|
 /// The set-operation kind joining a select into the chain before it.
+#derive(Eq, Debug)
 pub(all) enum SetOpKind {
   Union
   Intersect
   Except
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend SetOpKind with Eq::{equal, not_equal}

@@ -125,7 +125,7 @@ fn model_group(
 ///|
 test "property: filter + group + aggregates match the model" {
   @qc.quick_check(
-    @qc.forall(@gen.int_range(1, 1000000), seed => {
+    @qc.forall(@gen.int_range(1, 1000000, inclusive=false), seed => {
       let (csv, rows) = gen_table(seed)
       let r = run_q(
         "SELECT k, count(*) AS c, count(v) AS cv, sum(v) AS s, min(v) AS lo, max(v) AS hi FROM t WHERE s = 'a' GROUP BY k ORDER BY k",
@@ -166,7 +166,7 @@ test "property: filter + group + aggregates match the model" {
 ///|
 test "property: join is symmetric in sum(a.v + b.w)" {
   @qc.quick_check(
-    @qc.forall(@gen.int_range(1, 1000000), seed => {
+    @qc.forall(@gen.int_range(1, 1000000, inclusive=false), seed => {
       let rng : Rng = { state: (seed.to_uint64() & 0xFFFFUL) | 0xBEEFUL, }
       let build = fn(table : String) -> String {
         let sb = StringBuilder()
@@ -206,7 +206,7 @@ test "property: join is symmetric in sum(a.v + b.w)" {
 ///|
 test "property: pushdown equals join-then-filter" {
   @qc.quick_check(
-    @qc.forall(@gen.int_range(1, 1000000), seed => {
+    @qc.forall(@gen.int_range(1, 1000000, inclusive=false), seed => {
       let (csv_a, _) = gen_table(seed)
       let rng : Rng = { state: (seed.to_uint64() & 0xFFFFUL) | 0x5EEDUL, }
       let sb = StringBuilder()
@@ -243,7 +243,7 @@ test "property: pushdown equals join-then-filter" {
 ///|
 test "property: sum over groups equals the whole-table sum" {
   @qc.quick_check(
-    @qc.forall(@gen.int_range(1, 1000000), seed => {
+    @qc.forall(@gen.int_range(1, 1000000, inclusive=false), seed => {
       let (csv, _) = gen_table(seed)
       let cat = build_catalog(csv)
       let total = as_int(run_q("SELECT sum(v) AS s FROM t", cat).get(0, 0))
@@ -630,30 +630,59 @@ fn vprop_case(seed : Int32) -> Bool raise {
   let n = sizes[r.next() % sizes.length()]
   let batch = vprop_batch(n, seed)
   let types = [VI32, VI64, VF64, VStr, VBool, VDate]
-  let mut ok = true
   for _ in 0..<4 {
     let e = vprop_expr(r, types[r.next() % 6], 1 + r.next() % 3)
-    let v = @engine.eval_vec(e, batch)
-    ok = ok && v.len() == n
-    for row in 0..<n {
-      if !vprop_eq(v.get(row), @engine.eval_scalar(e, batch, row)) {
-        return false
+    let result = Ok(@engine.eval_vec(e, batch)) catch { error => Err(error) }
+    match result {
+      Ok(vector) => {
+        if vector.len() != n {
+          return false
+        }
+        for row in 0..<n {
+          if !vprop_eq(vector.get(row), @engine.eval_scalar(e, batch, row)) {
+            return false
+          }
+        }
+      }
+      Err(vector_error) => {
+        let matching_error = for row in 0..<n {
+          let matches = try {
+            ignore(@engine.eval_scalar(e, batch, row))
+            false
+          } catch {
+            error => error == vector_error
+          }
+          if matches {
+            break true
+          }
+        } nobreak {
+          false
+        }
+        if !matching_error {
+          return false
+        }
       }
     }
   }
-  ok
+  true
 }
 
 ///|
 test "property: eval_vec agrees with eval_scalar on random expressions" {
   @qc.quick_check(
-    @qc.forall(@gen.int_range(1, 1000000), seed => {
+    @qc.forall(@gen.int_range(1, 1000000, inclusive=false), seed => {
       vprop_case(seed) catch {
         _ => false
       }
     }),
     max_success=60,
   )
+}
+
+///|
+test "property: vector and scalar evaluation agree on overflow seeds" {
+  assert_true(vprop_case(77083))
+  assert_true(vprop_case(280611))
 }
 
 ///|
@@ -1021,7 +1050,9 @@ fn jprop_case(seed : Int32) -> Bool {
 ///|
 test "property: hash join matches the nested-loop oracle" {
   @qc.quick_check(
-    @qc.forall(@gen.int_range(1, 1000000), seed => jprop_case(seed)),
+    @qc.forall(@gen.int_range(1, 1000000, inclusive=false), seed => {
+      jprop_case(seed)
+    }),
     max_success=80,
   )
 }

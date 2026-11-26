@@ -100,14 +100,14 @@ fn w_list(out : Buffer, size : Int32, element : Int32) -> Unit {
 fn w_binary(out : Buffer, value : String) -> Unit {
   let raw = @utf8.encode(value)
   w_uvarint(out, raw.length().to_uint64())
-  out.write_bytes(raw)
+  out.write_bytesview(raw)
 }
 
 ///|
 /// Length-prefixed raw bytes (statistics bounds are binary, not text).
 fn w_raw(out : Buffer, value : Bytes) -> Unit {
   w_uvarint(out, value.length().to_uint64())
-  out.write_bytes(value)
+  out.write_bytesview(value)
 }
 
 ///|
@@ -225,7 +225,7 @@ fn w_schema_leaf(name : String, type_id : Int32, dt : @types.DataType) -> Bytes 
   match logical {
     Some(arm) => {
       last = w_field(out, last, 10, W_STRUCT)
-      out.write_bytes(w_logical_type(arm))
+      out.write_bytesview(w_logical_type(arm))
     }
     None => ()
   }
@@ -260,7 +260,7 @@ fn w_page_header(
   last = w_field_i32(out, last, 2, body_len)
   last = w_field_i32(out, last, 3, stored_len)
   last = w_field(out, last, 5, W_STRUCT)
-  out.write_bytes(page)
+  out.write_bytesview(page)
   w_stop(out)
   out.to_bytes()
 }
@@ -293,7 +293,7 @@ fn w_column_meta_data(
   last = w_field_i64(out, last, 7, total_compressed.to_int64())
   last = w_field_i64(out, last, 9, data_page_offset)
   last = w_field(out, last, 12, W_STRUCT)
-  out.write_bytes(w_statistics(stats))
+  out.write_bytesview(w_statistics(stats))
   w_stop(out)
   out.to_bytes()
 }
@@ -304,7 +304,7 @@ fn w_column_chunk(file_offset : Int64, meta_data : Bytes) -> Bytes {
   let mut last = 0
   last = w_field_i64(out, last, 2, file_offset)
   last = w_field(out, last, 3, W_STRUCT)
-  out.write_bytes(meta_data)
+  out.write_bytesview(meta_data)
   w_stop(out)
   out.to_bytes()
 }
@@ -320,7 +320,7 @@ fn w_row_group(
   last = w_field(out, last, 1, W_LIST)
   w_list(out, columns.length(), W_STRUCT)
   for column in columns {
-    out.write_bytes(column)
+    out.write_bytesview(column)
   }
   last = w_field_i64(out, last, 2, total_size.to_int64())
   last = w_field_i64(out, last, 3, num_rows.to_int64())
@@ -340,13 +340,13 @@ fn w_file_meta_data(
   last = w_field(out, last, 2, W_LIST)
   w_list(out, schema.length(), W_STRUCT)
   for element in schema {
-    out.write_bytes(element)
+    out.write_bytesview(element)
   }
   last = w_field_i64(out, last, 3, num_rows)
   last = w_field(out, last, 4, W_LIST)
   w_list(out, row_groups.length(), W_STRUCT)
   for group in row_groups {
-    out.write_bytes(group)
+    out.write_bytesview(group)
   }
   last = w_field_binary(out, last, 6, "moonlake parquet writer")
   w_stop(out)
@@ -704,8 +704,8 @@ fn w_column_body(
   }
   let body = Buffer()
   body.write_int_le(level_bytes.length())
-  body.write_bytes(level_bytes.to_bytes())
-  body.write_bytes(payload.to_bytes())
+  body.write_bytesview(level_bytes.to_bytes())
+  body.write_bytesview(payload.to_bytes())
   body.to_bytes()
 }
 
@@ -807,7 +807,7 @@ pub fn write_bytes_with(
   codec : ParquetCodec,
 ) -> Bytes raise @types.SqlError {
   let out = Buffer()
-  write_with(entry, codec, chunk => out.write_bytes(chunk))
+  write_with(entry, codec, chunk => out.write_bytesview(chunk))
   out.to_bytes()
 }
 

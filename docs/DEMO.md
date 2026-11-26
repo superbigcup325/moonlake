@@ -1,8 +1,8 @@
 # Reproducible demo
 
 Everything below runs from a fresh clone on Linux/macOS with
-[MoonBit](https://docs.moonbitlang.com) (`moonc` 0.10.16 or newer — CI pins
-`0.10.18+6c83a7f62`), and `uv` (which can supply Python 3.12). Reference tools are
+[MoonBit](https://docs.moonbitlang.com) (`moonc v1.0.0-rc1+3c0520448`, the CI pin),
+and `uv` (which can supply Python 3.12). Reference tools are
 pinned in `harness/requirements.txt`; a Python 3.12 virtual environment with
 `pip install -r harness/requirements.txt` works too. The engine needs no
 external database process or database FFI binding; filesystem access uses

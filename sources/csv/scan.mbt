@@ -113,8 +113,8 @@ fn memory_input(content : Bytes) -> CsvInput {
         )
       }
       let start = offset.to_int()
-      let out : @buffer.Buffer = @buffer.Buffer::Buffer(size_hint=count)
-      out.write_bytes(content[start:start + count])
+      let out : @buffer.Buffer = @buffer.Buffer::Buffer(capacity=count)
+      out.write_bytesview(content[start:start + count])
       out.to_bytes()
     },
     reset: fn() { () },

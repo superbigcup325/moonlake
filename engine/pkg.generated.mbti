@@ -34,9 +34,10 @@ pub fn set_stage_clock((() -> Int64)?) -> Unit
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
 pub struct BoundQuery {
   // private fields
-} derive(@debug.Debug)
+}
 pub fn BoundQuery::to_repr(Self) -> @debug.Repr
 
 pub(all) struct ExecOptions {
@@ -52,6 +53,7 @@ pub fn JsonRow::batch(Self, @types.DataBatch) -> String
 pub fn JsonRow::new(Array[String]) -> Self
 pub fn JsonRow::render(Self, @types.DataBatch, Int32) -> String
 
+#derive(@debug.Debug)
 pub(all) enum PhysExpr {
   ColRef(Int32, @types.DataType)
   Const(@types.Scalar)
@@ -70,7 +72,7 @@ pub(all) enum PhysExpr {
   CastE(PhysExpr, @types.DataType)
   DateArithE(PhysExpr, Int64, @sql.IntervalUnit)
   WinRef(Int32, @types.DataType)
-} derive(@debug.Debug)
+}
 pub fn PhysExpr::to_repr(Self) -> @debug.Repr
 
 pub(all) struct Residency {

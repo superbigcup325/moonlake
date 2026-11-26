@@ -4,10 +4,11 @@
 
 ///|
 /// One column of a table schema: its name and columnar type.
+#derive(Eq, Debug)
 pub(all) struct Column {
   name : String
   dtype : @types.DataType
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend Column with Eq::{equal, not_equal}
@@ -20,10 +21,11 @@ pub extend Column with @debug.Debug::{to_repr}
 ///|
 /// A table's schema: its name and ordered columns. Field names are the
 /// user-facing SQL identifiers.
+#derive(Eq, Debug)
 pub(all) struct TableSchema {
   table : String
   columns : Array[Column]
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend TableSchema with Eq::{equal, not_equal}

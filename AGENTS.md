@@ -41,9 +41,8 @@ You can browse and install extra skills here:
 
 ## Tooling
 
-- CI pins `moonc 0.10.18+6c83a7f62` (moon 0.1.20261028) and asserts the
-  0.10.16 floor in every job; the nightly `toolchain-latest` job checks `latest`
-  informationally. The tree is also checked locally on 0.10.17. Toolchain
+- CI installs and verifies `moonc v1.0.0-rc1+3c0520448` (moon 0.1.20261126).
+  The nightly `toolchain-latest` job checks `latest` informationally. Toolchain
   behavior does change between releases (0.1.20261016 repurposed `moon
   install`), so when a step that used to pass starts failing, read the version
   line before blaming the code.
@@ -95,7 +94,7 @@ You can browse and install extra skills here:
   index and the build fails with `module was not found in the registry` even for
   a published version; point `MOON_HOME` at a writable scratch directory and
   re-run `moon update` (the following check downloads the graph).
-- `superbigcup325/colenc@0.1.3` is published, so a clean checkout resolves it
+- `superbigcup325/colenc@0.2.0` is published, so a clean checkout resolves it
   from the registry (`moon update && moon check`). Co-developing
   the two modules still goes through an untracked `moon.work` plus a symlink to
   the colenc checkout — and that workspace shadows the registry version, so
